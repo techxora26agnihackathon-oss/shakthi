@@ -762,7 +762,7 @@
 
         if (domSel && probSel) {
             domSel.addEventListener('change', function () {
-                const v = domainMap[this.value] || this.value;
+                const v = this.value; // use full domain string to match data-domain attribute
                 probSel.value = '';
                 probOpts.forEach(o => {
                     o.style.display = o.getAttribute('data-domain') === v ? '' : 'none';
